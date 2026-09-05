@@ -1,346 +1,402 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="WhoWins (包大人) - AI-powered fun social tool that resolves family disputes with laughter">
-    <meta name="keywords" content="AI judgment, family disputes, fun social, WhoWins, iOS app">
-    <title>WhoWins (包大人) - Resolve Family Disputes with Laughter</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhoWins (包大人) - AI Courtroom for Household Disputes</title>
+  <meta name="description" content="WhoWins (包大人) is an AI-powered social & family dispute mediator for iOS. Turn trivial arguments into laughter with Judge Bao's witty verdicts and responsibility breakdown.">
+  <meta property="og:title" content="WhoWins (包大人) - AI Courtroom for Household Disputes">
+  <meta property="og:description" content="Resolve couples and roommates conflicts with AI wisdom and humor. Powered by Google Gemini.">
+  <meta property="og:image" content="assets/app_icon.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/png" href="assets/app_icon.png">
+  <link rel="stylesheet" href="index.css">
 </head>
 <body>
-    <!-- Navigation Bar -->
-    <nav class="navbar">
-        <div class="container">
-            <div class="nav-brand">
-                <h1>WhoWins</h1>
-                <span class="subtitle">包大人</span>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="#features">Features</a></li>
-                <li><a href="#faq">FAQ</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><a href="privacy.html">Privacy Policy</a></li>
-            </ul>
-        </div>
-    </nav>
+  <!-- Header -->
+  <header>
+    <div class="container nav-container">
+      <div class="brand-badge">
+        <img src="assets/app_icon.png" alt="WhoWins App Icon">
+        <span class="brand-name">WhoWins (包大人)</span>
+        <span class="version-pill">v1.0 · iOS 17+</span>
+      </div>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#features" data-i18n="navFeatures">Features</a></li>
+          <li><a href="#courtroom-demo" data-i18n="navCourt">Courtroom</a></li>
+          <li><a href="privacy.html" data-i18n="navPrivacy">Privacy</a></li>
+          <li><a href="terms.html" data-i18n="navTerms">Terms</a></li>
+        </ul>
+        <button id="langToggle" class="lang-btn">中文</button>
+        <a href="#courtroom-demo" class="cta-nav" data-i18n="ctaConvene">升堂断案</a>
+      </div>
+    </div>
+  </header>
 
+  <main>
     <!-- Hero Section -->
     <section class="hero">
-        <div class="container">
-            <h1 class="hero-title">WhoWins (包大人)</h1>
-            <p class="hero-subtitle">Resolve Family Disputes with Laughter</p>
-            <p class="hero-description">An AI-powered Fun Social/Family "Fire Extinguisher" Tool</p>
-            <div class="download-section">
-                <a href="#" class="download-btn">Download on App Store</a>
-                <p class="download-note">Coming Soon • Requires iOS 15.0 or later</p>
-            </div>
+      <div class="container">
+        <div class="hero-pill">
+          <span>⚡</span>
+          <span data-i18n="heroBadge">AI Family & Social "Fire Extinguisher" Tool</span>
         </div>
-    </section>
+        <h1 class="hero-title">
+          <span data-i18n="heroTitlePart1">Resolve Daily Disputes</span><br>
+          <span class="accent-red" data-i18n="heroTitlePart2">With Laughter & AI Justice</span>
+        </h1>
+        <p class="hero-subtitle" data-i18n="heroSubtitle">
+          Couple squabbles? Roommate tensions? Let the AI Judge Bao take the bench. Powered by Gemini multi-dimensional reasoning, witty verdicts, and objective responsibility breakdowns.
+        </p>
+        <div class="hero-actions">
+          <a href="#courtroom-demo" class="btn-appstore">
+            <span>⚖️</span>
+            <span data-i18n="heroConvene">Convene the Court</span>
+          </a>
+          <a href="#features" class="btn-secondary" data-i18n="heroExplore">
+            <span>Explore Features</span> &darr;
+          </a>
+        </div>
 
-    <!-- Core Value Propositions -->
-    <section class="value-props">
-        <div class="container">
-            <h2>Core Value Propositions</h2>
-            <div class="props-grid">
-                <div class="prop-card">
-                    <div class="prop-icon">🤖</div>
-                    <h3>AI-Powered Judgment</h3>
-                    <p>Powered by Google Gemini 2.5 Flash, transforming into a witty and sharp-tongued "Judge Bao"</p>
-                </div>
-                <div class="prop-card">
-                    <div class="prop-icon">🎭</div>
-                    <h3>Three Judgment Styles</h3>
-                    <p>Witty Judge Bao, Serious Magistrate, Objective Psychologist</p>
-                </div>
-                <div class="prop-card">
-                    <div class="prop-icon">📸</div>
-                    <h3>Evidence with Photos</h3>
-                    <p>Support photo evidence with AI multimodal analysis</p>
-                </div>
-                <div class="prop-card">
-                    <div class="prop-icon">🎯</div>
-                    <h3>Precise Dimensional Analysis</h3>
-                    <p>Effort Score, Logic Ratio, Emotion Index, Logic Gap Identification</p>
-                </div>
-                <div class="prop-card">
-                    <div class="prop-icon">🔒</div>
-                    <h3>Privacy Protection</h3>
-                    <p>All data stored locally, no conversation content collection</p>
-                </div>
-                <div class="prop-card">
-                    <div class="prop-icon">🌍</div>
-                    <h3>Multi-language Support</h3>
-                    <p>Supports Chinese, English, and Spanish</p>
-                </div>
+        <!-- Interactive Courtroom Simulator -->
+        <div class="court-simulator" id="courtroom-demo">
+          <div class="court-header">
+            <div class="court-badge">
+              <span>🏛️</span>
+              <span data-i18n="courtTitle">公堂断案 · AI 模拟审判庭</span>
             </div>
-        </div>
-    </section>
+            <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--c-muted);" data-i18n="courtEngine">
+              Engine: Gemini 2.5 Flash
+            </span>
+          </div>
 
-    <!-- Use Cases -->
-    <section class="use-cases">
-        <div class="container">
-            <h2>Use Cases</h2>
-            <div class="cases-grid">
-                <div class="case-card">
-                    <div class="case-icon">💑</div>
-                    <h3>Couple Daily Life</h3>
-                    <p>Who does the dishes today? Is this outfit really ugly?</p>
-                </div>
-                <div class="case-card">
-                    <div class="case-icon">🏠</div>
-                    <h3>Family Conflicts</h3>
-                    <p>Who picks up the takeout? Who cleans the litter box?</p>
-                </div>
-                <div class="case-card">
-                    <div class="case-icon">👥</div>
-                    <h3>Roommate Disputes</h3>
-                    <p>Aesthetic battles, confusing behavior showcases</p>
-                </div>
+          <div class="dispute-selector">
+            <span class="selector-label" data-i18n="disputeSelectLabel">Select A Household Conflict Case:</span>
+            <div class="dispute-options">
+              <button class="option-chip active" data-case="dishes" data-i18n="caseDishes">🍽️ 谁洗今晚的碗？</button>
+              <button class="option-chip" data-case="litter" data-i18n="caseLitter">🐱 猫砂到底该谁铲？</button>
+              <button class="option-chip" data-case="ac" data-i18n="caseAC">❄️ 空调开24°还是26°？</button>
             </div>
+          </div>
+
+          <button id="btnConvene" class="convene-court-btn">
+            <span>🔨</span>
+            <span data-i18n="btnConveneText">升堂！包大人断案</span>
+          </button>
+
+          <!-- Verdict Result Card -->
+          <div id="verdictCard" class="verdict-card">
+            <div class="verdict-title-bar">
+              <h3 style="font-size: 1.3rem; color: var(--c-red);" id="verdictHeadline">【包大人判词】原告虽委屈，被告当受罚！</h3>
+              <span style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--c-ink);" id="verdictCaseNo">案号：京府字第 0802 号</span>
+            </div>
+
+            <div class="ratio-bar-wrapper">
+              <div class="ratio-labels">
+                <span id="labelPlaintiff" style="color: var(--c-red);">原告 (Plaintiff): 35% 责任</span>
+                <span id="labelDefendant" style="color: var(--c-ink);">被告 (Defendant): 65% 责任</span>
+              </div>
+              <div class="ratio-progress">
+                <div id="ratioLeft" class="ratio-fill-left" style="width: 35%;"></div>
+              </div>
+            </div>
+
+            <div class="verdict-quote-box" id="verdictQuote">
+              “本府细察案情：原告虽口出怨言，然饭食乃其亲手烹饪；被告饭毕直奔沙发，双手沉迷手游，实乃懈怠之至！”
+            </div>
+
+            <div class="verdict-punishment" id="verdictPunishment">
+              ⚖️ 【趣味判罚】罚被告连续三日包揽洗碗大业，洗毕需拍照向原告请安！
+            </div>
+            <div class="verdict-advice" id="verdictAdvice">
+              💡 【非暴力沟通建议】双方协商固定“做饭者不洗碗”轮值契约，杜绝饭后互相凝视之尴尬。
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- Features Section -->
-    <section id="features" class="features">
-        <div class="container">
-            <h2>Core Features</h2>
-            
-            <div class="feature-section">
-                <h3>1. The Gripe Session</h3>
-                <ul>
-                    <li>Two-player battle mode with alternating input</li>
-                    <li>Custom character tags (pitiful plaintiff, confident defendant)</li>
-                    <li>Support photo or upload evidence (1-3 photos)</li>
-                    <li>AI analyzes image details for "micro-expressions" or "scene environment" analysis</li>
-                </ul>
-            </div>
-
-            <div class="feature-section">
-                <h3>2. Judgment Engine</h3>
-                <h4>Dimensional Matrix Analysis:</h4>
-                <ul>
-                    <li><strong>Effort Score:</strong> Analyzes who put in more effort</li>
-                    <li><strong>Logic Ratio:</strong> Precise to 1% accuracy</li>
-                    <li><strong>Emotion Index:</strong> Quantitative analysis of emotional intensity (0-100%)</li>
-                    <li><strong>Logic Gap Identification:</strong> Automatically identifies overgeneralization or evasive issues</li>
-                    <li><strong>Hidden Need Insights:</strong> Deep analysis of real needs behind disputes</li>
-                </ul>
-                <h4>Execution and Reconciliation:</h4>
-                <ul>
-                    <li><strong>Humorous Punishments:</strong> Assigns embarrassing interactive tasks to the lower-scoring party</li>
-                    <li><strong>Non-violent Communication Suggestions:</strong> Provides expression templates without blame</li>
-                    <li><strong>Ultimate Solution:</strong> Provides actionable execution suggestions</li>
-                </ul>
-            </div>
-
-            <div class="feature-section">
-                <h3>3. Secret Archive</h3>
-                <ul>
-                    <li>AI automatically generates humorous case titles</li>
-                    <li>Records each "battle" theme, participants, win rate, and scores</li>
-                    <li>Supports dark mode and multi-language switching</li>
-                    <li>All data stored locally with complete privacy protection</li>
-                </ul>
-            </div>
-
-            <div class="feature-section">
-                <h3>4. Judgment Style Selection</h3>
-                <ul>
-                    <li><strong>Witty Judge Bao</strong> (Default): Sharp and witty, with talk show-style humorous judgment</li>
-                    <li><strong>Serious Magistrate:</strong> Strict logic, professional and rigorous tone, like a court judgment</li>
-                    <li><strong>Objective Psychologist:</strong> Focuses on emotional needs, provides warm empathetic analysis and suggestions</li>
-                </ul>
-            </div>
+    <section id="features" class="features-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag" data-i18n="featuresTag">AI-POWERED MEDIATION</span>
+          <h2 class="section-title" data-i18n="featuresTitle">Engineered to Cool Down Conflicts</h2>
+          <p class="section-desc" data-i18n="featuresDesc">Transform petty quarrels and passive-aggressive silences into shared amusement.</p>
         </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">🎭</div>
+            <h3 data-i18n="feat1Title">Three Judge Personas</h3>
+            <p data-i18n="feat1Desc">Switch between the sharp-witted Judge Bao, a rigorous cold-logic Magistrate, or an empathetic Family Psychologist.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">📸</div>
+            <h3 data-i18n="feat2Title">Multimodal Photo Evidence</h3>
+            <p data-i18n="feat2Desc">Snap a photo of the unwashed sink, messy desktop, or dubious outfit. Gemini analyzes environmental cues and facial micro-expressions.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">📊</div>
+            <h3 data-i18n="feat3Title">Dimensional Matrix Score</h3>
+            <p data-i18n="feat3Desc">Quantitative breakdown across Effort Score, Logic Ratio, Emotion Index, and Logic Gap detection down to the single percentage.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">🤝</div>
+            <h3 data-i18n="feat4Title">Non-Violent Resolution</h3>
+            <p data-i18n="feat4Desc">Every verdict includes actionable, gentle communication templates that help both sides reconcile without feeling humiliated.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">📜</div>
+            <h3 data-i18n="feat5Title">Secret Dispute Archive</h3>
+            <p data-i18n="feat5Desc">Automatically generates memorable case titles and archives verdicts, win rates, and funny penalties inside your device history.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">🔒</div>
+            <h3 data-i18n="feat6Title">100% Local Sandbox Privacy</h3>
+            <p data-i18n="feat6Desc">Your personal disagreements and photos stay strictly inside your iOS sandbox. We never store conversation histories on external servers.</p>
+          </div>
+        </div>
+
+        <!-- Privacy Banner -->
+        <div class="privacy-banner">
+          <div class="privacy-info">
+            <h3 data-i18n="privBannerTitle">Full Privacy & AdMob Transparency</h3>
+            <p data-i18n="privBannerDesc">
+              WhoWins is built on transparent local storage. Photos used as evidence are processed securely and never retained. Compliant with Apple ATT and official Google AdMob app-ads.txt validation.
+            </p>
+          </div>
+          <a href="privacy.html" class="btn-secondary" data-i18n="privBannerBtn">Read Privacy Policy &rarr;</a>
+        </div>
+      </div>
     </section>
+  </main>
 
-    <!-- Technical Specifications -->
-    <section class="technical">
-        <div class="container">
-            <h2>Technical Specifications</h2>
-            <div class="tech-grid">
-                <div class="tech-card">
-                    <h3>Platform & Framework</h3>
-                    <ul>
-                        <li><strong>Platform:</strong> iOS (SwiftUI)</li>
-                        <li><strong>Development Language:</strong> Swift 6</li>
-                        <li><strong>UI Framework:</strong> SwiftUI</li>
-                        <li><strong>Data Persistence:</strong> SwiftData</li>
-                        <li><strong>Architecture Pattern:</strong> MVVM</li>
-                    </ul>
-                </div>
-                <div class="tech-card">
-                    <h3>AI Engine</h3>
-                    <ul>
-                        <li><strong>AI Core:</strong> Google Gemini 2.5 Flash</li>
-                        <li><strong>Access Method:</strong> Secure access through private AI Gateway</li>
-                        <li><strong>Multimodal Support:</strong> Text + Image analysis</li>
-                        <li><strong>Content Security:</strong> Gateway-level content filtering</li>
-                    </ul>
-                </div>
-                <div class="tech-card">
-                    <h3>Privacy & Security</h3>
-                    <ul>
-                        <li><strong>Data Storage:</strong> Fully local storage</li>
-                        <li><strong>Data Collection:</strong> Does not collect user conversation content</li>
-                        <li><strong>Image Processing:</strong> Compressed locally before sending</li>
-                        <li><strong>Content Moderation:</strong> Gateway-enforced security injection</li>
-                    </ul>
-                </div>
-            </div>
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>WhoWins (包大人)</h4>
+          <p data-i18n="footerTagline">The AI courtroom app that turns daily household arguments into shared laughter.</p>
         </div>
-    </section>
-
-    <!-- User Guide -->
-    <section class="user-guide">
-        <div class="container">
-            <h2>Quick Start Guide</h2>
-            <div class="guide-steps">
-                <div class="step">
-                    <div class="step-number">1</div>
-                    <h3>Launch the App</h3>
-                    <p>Open the app and view the splash screen. System automatically initializes (approximately 1.5 seconds)</p>
-                </div>
-                <div class="step">
-                    <div class="step-number">2</div>
-                    <h3>Start Your Gripe</h3>
-                    <p>Click the "Start Judgment" button, enter participant identities, and optionally add photos (up to 3 photos)</p>
-                </div>
-                <div class="step">
-                    <div class="step-number">3</div>
-                    <h3>Choose Judgment Style</h3>
-                    <p>Select your preferred style: Witty Judge Bao, Serious Magistrate, or Objective Psychologist</p>
-                </div>
-                <div class="step">
-                    <div class="step-number">4</div>
-                    <h3>View Judgment</h3>
-                    <p>View AI analysis, score comparisons, logic analysis, punishments and reconciliation solutions</p>
-                </div>
-                <div class="step">
-                    <div class="step-number">5</div>
-                    <h3>Save & Share</h3>
-                    <p>Judgment results automatically saved to "Archive". Support sharing "battle reports" to other apps</p>
-                </div>
-            </div>
+        <div class="footer-links-col">
+          <h5 data-i18n="footerLegal">Legal & Compliance</h5>
+          <ul>
+            <li><a href="privacy.html" data-i18n="navPrivacy">Privacy Policy</a></li>
+            <li><a href="terms.html" data-i18n="navTerms">Terms of Use</a></li>
+            <li><a href="app-ads.txt">app-ads.txt</a></li>
+          </ul>
         </div>
-    </section>
-
-    <!-- Quota System -->
-    <section class="quota">
-        <div class="container">
-            <h2>Quota System</h2>
-            <div class="quota-info">
-                <div class="quota-card">
-                    <h3>Free Quota</h3>
-                    <p>Automatically resets 2 free opportunities daily</p>
-                </div>
-                <div class="quota-card">
-                    <h3>Ad Rewards</h3>
-                    <ul>
-                        <li>Watch rewarded video ads to earn additional opportunities</li>
-                        <li>+1 opportunity per ad watched</li>
-                        <li>Maximum 5 opportunities per day through ads</li>
-                        <li>Quota can accumulate up to 10 times maximum</li>
-                        <li>30-second cooldown after each ad watch</li>
-                    </ul>
-                </div>
-                <div class="quota-card">
-                    <h3>Consumption Rules</h3>
-                    <p>Only deducts 1 opportunity when AI judgment successfully returns results. API call failures or content violations do not deduct quota.</p>
-                </div>
-            </div>
+        <div class="footer-links-col">
+          <h5 data-i18n="footerSupport">Support & Feedback</h5>
+          <ul>
+            <li><a href="mailto:fangdev1063@gmail.com">fangdev1063@gmail.com</a></li>
+            <li><a href="https://baodaren.netlify.app">baodaren.netlify.app</a></li>
+          </ul>
         </div>
-    </section>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 WhoWins (包大人) · All rights reserved. Designed for iOS 17+.
+      </div>
+    </div>
+  </footer>
 
-    <!-- FAQ Section -->
-    <section id="faq" class="faq">
-        <div class="container">
-            <h2>Frequently Asked Questions</h2>
-            <div class="faq-list">
-                <div class="faq-item">
-                    <h3>Q: Does the app require an internet connection?</h3>
-                    <p>A: Yes, AI analysis features require an internet connection. However, all data (case records, photos) are stored on your local device.</p>
-                </div>
-                <div class="faq-item">
-                    <h3>Q: Will my conversation content be collected?</h3>
-                    <p>A: No. We access AI services through a private gateway and do not collect user conversation content. All data is stored locally only.</p>
-                </div>
-                <div class="faq-item">
-                    <h3>Q: What languages does the app support?</h3>
-                    <p>A: Currently supports Chinese, English, and Spanish. AI judgment content automatically adapts to the selected language.</p>
-                </div>
-                <div class="faq-item">
-                    <h3>Q: How can I get more usage opportunities?</h3>
-                    <p>A: You can earn additional opportunities by watching rewarded video ads, or wait for the daily automatically reset free quota.</p>
-                </div>
-                <div class="faq-item">
-                    <h3>Q: Does the app collect my personal information?</h3>
-                    <p>A: We only collect necessary advertising identifiers (for displaying ads) and do not collect personally identifiable information. Please see the <a href="privacy.html">Privacy Policy</a> for details.</p>
-                </div>
-                <div class="faq-item">
-                    <h3>Q: What iOS versions does the app support?</h3>
-                    <p>A: Supports iOS 15.0 and later.</p>
-                </div>
-                <div class="faq-item">
-                    <h3>Q: How do I delete my data?</h3>
-                    <p>A: Uninstalling the app will delete all local data. You can also delete individual case records in the app's "Archive" page.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+  <!-- Interactive Script -->
+  <script>
+    const i18n = {
+      en: {
+        navFeatures: "Features",
+        navCourt: "Courtroom",
+        navPrivacy: "Privacy",
+        navTerms: "Terms",
+        ctaConvene: "Courtroom Demo",
+        heroBadge: "AI Family & Social 'Fire Extinguisher' Tool",
+        heroTitlePart1: "Resolve Daily Disputes",
+        heroTitlePart2: "With Laughter & AI Justice",
+        heroSubtitle: "Couple squabbles? Roommate tensions? Let the AI Judge Bao take the bench. Powered by Gemini multi-dimensional reasoning, witty verdicts, and objective responsibility breakdowns.",
+        heroConvene: "Convene the Court",
+        heroExplore: "Explore Features",
+        courtTitle: "Public Courtroom · AI Mediation Chamber",
+        courtEngine: "Engine: Gemini 2.5 Flash",
+        disputeSelectLabel: "Select A Household Conflict Case:",
+        caseDishes: "🍽️ Who washes the dishes tonight?",
+        caseLitter: "🐱 Who scoops the cat litter box?",
+        caseAC: "❄️ Set the AC to 24°C or 26°C?",
+        btnConveneText: "ORDER IN THE COURT! Deliver Verdict",
+        featuresTag: "AI-POWERED MEDIATION",
+        featuresTitle: "Engineered to Cool Down Conflicts",
+        featuresDesc: "Transform petty quarrels and passive-aggressive silences into shared amusement.",
+        feat1Title: "Three Judge Personas",
+        feat1Desc: "Switch between the sharp-witted Judge Bao, a rigorous cold-logic Magistrate, or an empathetic Family Psychologist.",
+        feat2Title: "Multimodal Photo Evidence",
+        feat2Desc: "Snap a photo of the unwashed sink, messy desktop, or dubious outfit. Gemini analyzes environmental cues and facial micro-expressions.",
+        feat3Title: "Dimensional Matrix Score",
+        feat3Desc: "Quantitative breakdown across Effort Score, Logic Ratio, Emotion Index, and Logic Gap detection down to the single percentage.",
+        feat4Title: "Non-Violent Resolution",
+        feat4Desc: "Every verdict includes actionable, gentle communication templates that help both sides reconcile without feeling humiliated.",
+        feat5Title: "Secret Dispute Archive",
+        feat5Desc: "Automatically generates memorable case titles and archives verdicts, win rates, and funny penalties inside your device history.",
+        feat6Title: "100% Local Sandbox Privacy",
+        feat6Desc: "Your personal disagreements and photos stay strictly inside your iOS sandbox. We never store conversation histories on external servers.",
+        privBannerTitle: "Full Privacy & AdMob Transparency",
+        privBannerDesc: "WhoWins is built on transparent local storage. Photos used as evidence are processed securely and never retained. Compliant with Apple ATT and official Google AdMob app-ads.txt validation.",
+        privBannerBtn: "Read Privacy Policy →",
+        footerTagline: "The AI courtroom app that turns daily household arguments into shared laughter.",
+        footerLegal: "Legal & Compliance",
+        footerSupport: "Support & Inquiries"
+      },
+      zh: {
+        navFeatures: "核心特色",
+        navCourt: "公堂体验",
+        navPrivacy: "隐私政策",
+        navTerms: "服务条款",
+        ctaConvene: "升堂断案",
+        heroBadge: "AI 亲密关系与社交“灭火器”神器",
+        heroTitlePart1: "日常拌嘴无解？",
+        heroTitlePart2: "升堂！让包大人笑断公案",
+        heroSubtitle: "情侣吵架？室友互撕？公堂升堂！接入 Gemini 2.5 多维研判模型，化身毒舌机智的包青天，精准划分责任比例，幽默判罚化解恩怨。",
+        heroConvene: "立即体验升堂",
+        heroExplore: "查看核心特色",
+        courtTitle: "公堂断案 · AI 模拟审判庭",
+        courtEngine: "断案引擎：Gemini 2.5 Flash",
+        disputeSelectLabel: "请选取一宗家常疑难公案：",
+        caseDishes: "🍽️ 谁洗今晚的碗？",
+        caseLitter: "🐱 猫砂到底该谁铲？",
+        caseAC: "❄️ 空调开24°还是26°？",
+        btnConveneText: "威武——！升堂！包大人断案",
+        featuresTag: "AI 情绪灭火架构",
+        featuresTitle: "用幽默重构亲密关系沟通",
+        featuresDesc: "将冷战与憋屈化解为捧腹大笑的公堂判词，让每一次分歧都体面收场。",
+        feat1Title: "三大断案官风格",
+        feat1Desc: "支持随心切换：毒舌护短包大人、冷面铁律大法官、温和共情心理咨询师，定制最合心意的调解视角。",
+        feat2Title: "拍照呈堂证供",
+        feat2Desc: "直接拍摄堆积的碗盘、脏乱的桌面或奇葩穿搭，多模态 AI 敏锐识别现场微表情与物证细节。",
+        feat3Title: "多维量化矩阵",
+        feat3Desc: "独创付出分、讲理比例、情绪指数与逻辑漏洞检测，责任归属精确到 1% 个位数，心服口服。",
+        feat4Title: "非暴力沟通润滑",
+        feat4Desc: "每份判决皆附带体贴且毫无指责感的表达模板，给足双方台阶，重归于好。",
+        feat5Title: "绝密公案案卷库",
+        feat5Desc: "自动生成风趣案卷标题，记录每一次“对决”胜率与趣味惩罚履行情况，沉淀生活欢笑点滴。",
+        feat6Title: "100% 本地沙盒隐私",
+        feat6Desc: "对话记录与证据照片仅在端侧受控处理，严格遵守苹果本地隐私沙盒，家事绝不外泄。",
+        privBannerTitle: "全链路隐私与广告透明度",
+        privBannerDesc: "WhoWins 尊重用户私密边界，接入 Google AdMob 并完全遵守苹果 ATT 授权协议与官方 app-ads.txt 校验机制。",
+        privBannerBtn: "查阅隐私政策 →",
+        footerTagline: "把每一次家庭分歧，变成一次充满欢笑的情感升温。",
+        footerLegal: "合规政策",
+        footerSupport: "技术支持与联络"
+      }
+    };
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2>Contact Us</h2>
-            <div class="contact-info">
-                <div class="contact-card">
-                    <h3>Technical Support</h3>
-                    <p><strong>Email:</strong> fangdev1063@gmail.com</p>
-                    <p>Feedback: Through App Store reviews or contact us via email</p>
-                </div>
-                <div class="contact-card">
-                    <h3>Privacy Related</h3>
-                    <p><strong>Privacy Policy:</strong> <a href="privacy.html">View Privacy Policy</a></p>
-                    <p><strong>Data Deletion Requests:</strong> Send email to fangdev1063@gmail.com</p>
-                </div>
-                <div class="contact-card">
-                    <h3>Media & Partnerships</h3>
-                    <p><strong>Media Inquiries:</strong> fangdev1063@gmail.com</p>
-                    <p><strong>Business Partnerships:</strong> fangdev1063@gmail.com</p>
-                </div>
-            </div>
-        </div>
-    </section>
+    let currentLang = 'en';
+    const langBtn = document.getElementById('langToggle');
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>WhoWins</h3>
-                    <p>Resolve Family Disputes with Laughter</p>
-                </div>
-                <div class="footer-section">
-                    <h4>Legal</h4>
-                    <ul>
-                        <li><a href="privacy.html">Privacy Policy</a></li>
-                        <li><a href="#disclaimer">Disclaimer</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Disclaimer</h4>
-                    <p>This app is for entertainment purposes only and does not provide formal legal advice. AI-generated judgment results are for entertainment purposes only.</p>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 WhoWins. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+    function updateLanguage(lang) {
+      currentLang = lang;
+      langBtn.textContent = lang === 'en' ? '中文' : 'English';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang] && i18n[lang][key]) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    }
 
-    <script src="script.js"></script>
+    langBtn.addEventListener('click', () => {
+      updateLanguage(currentLang === 'en' ? 'zh' : 'en');
+    });
+
+    // Cases Database
+    const cases = {
+      dishes: {
+        ratio: 35,
+        titleEn: "[Verdict] Plaintiff cooked with love; Defendant must scrub!",
+        titleZh: "【包大人判词】做饭者有功，摸鱼者洗碗！",
+        caseNo: "Case: JING-0802",
+        quoteEn: "The court finds: The plaintiff prepared a hearty meal. The defendant retreated straight to the sofa for video games. Gross domestic negligence!",
+        quoteZh: "本府细察案情：原告亲手洗切烹炒，功莫大焉；被告饭毕直奔沙发沉迷手游，实乃懈怠之极！",
+        punishEn: "⚖️ Penalty: Defendant shall wash dishes for 3 consecutive days and present photos of sparkling clean bowls to the Plaintiff!",
+        punishZh: "⚖️ 【趣味判罚】罚被告连洗三天碗，并背诵《洗碗赋》以儆效尤！",
+        adviceEn: "💡 Tip: Agree on the golden rule: 'Whoever cooks never washes.' Clear boundaries prevent evening glares.",
+        adviceZh: "💡 【沟通建议】订立“做饭不洗碗”之恒定契约，避免饭后四目相对之尴尬。"
+      },
+      litter: {
+        ratio: 20,
+        titleEn: "[Verdict] The cat chose you both, but you neglected the box!",
+        titleZh: "【包大人判词】猫主子何其无辜，铲屎官当速速领命！",
+        caseNo: "Case: JING-0915",
+        quoteEn: "The court inspected the evidence: The litter box has reached critical odor levels. Plaintiff reminded Defendant twice; Defendant feigned deep sleep.",
+        quoteZh: "本府巡视案发现场：猫砂盆已满溢，气味熏天！原告三番两次温言提醒，被告竟以假寐推脱，猫猫叹息！",
+        punishEn: "⚖️ Penalty: Defendant shall immediately perform a full litter deep-clean and feed the cat treats while apologizing.",
+        punishZh: "⚖️ 【趣味判罚】责令被告即刻全盆换砂并擦拭猫舍，躬身向猫咪作揖认错！",
+        adviceEn: "💡 Tip: Set an alternating calendar schedule or get an automated litter box to maintain domestic harmony.",
+        adviceZh: "💡 【沟通建议】以日历轮流划定铲屎日，或共置智能猫砂盆以保家宅安宁。"
+      },
+      ac: {
+        ratio: 50,
+        titleEn: "[Verdict] Thermal compromise is the only path to peace!",
+        titleZh: "【包大人判词】冷热不调伤和气，折中定在25度！",
+        caseNo: "Case: JING-0720",
+        quoteEn: "Plaintiff shivers under blankets; Defendant sweats profusely. Both biological claims are valid.",
+        quoteZh: "原告裹被瑟瑟发抖，被告汗如雨下喘息不迭。此乃阴阳体质之别，非故意刁难也。",
+        punishEn: "⚖️ Penalty: The AC thermostat shall be locked at 25°C. Defendant shall provide a warm fleece blanket to Plaintiff.",
+        punishZh: "⚖️ 【趣味判决】室温锁死 25℃，被告须体贴为原告奉上厚绒毯与温水一杯！",
+        adviceEn: "💡 Tip: Circulating fans and separate bedding resolve 99% of temperature clashes.",
+        adviceZh: "💡 【沟通建议】善用循环风扇与分体式轻薄毯，各自适温，何必强求一致。"
+      }
+    };
+
+    let selectedCase = 'dishes';
+    document.querySelectorAll('.option-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.option-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedCase = btn.getAttribute('data-case');
+      });
+    });
+
+    let audioCtx = null;
+    function playGavel() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(140, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(40, audioCtx.currentTime + 0.2);
+        gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.26);
+      } catch (e) {}
+    }
+
+    const btnConvene = document.getElementById('btnConvene');
+    const verdictCard = document.getElementById('verdictCard');
+
+    btnConvene.addEventListener('click', () => {
+      playGavel();
+      const c = cases[selectedCase];
+      verdictCard.style.display = 'block';
+
+      document.getElementById('verdictHeadline').textContent = currentLang === 'zh' ? c.titleZh : c.titleEn;
+      document.getElementById('verdictCaseNo').textContent = c.caseNo;
+      document.getElementById('verdictQuote').textContent = currentLang === 'zh' ? c.quoteZh : c.quoteEn;
+      document.getElementById('verdictPunishment').textContent = currentLang === 'zh' ? c.punishZh : c.punishEn;
+      document.getElementById('verdictAdvice').textContent = currentLang === 'zh' ? c.adviceZh : c.adviceEn;
+
+      const pRatio = c.ratio;
+      const dRatio = 100 - c.ratio;
+      document.getElementById('ratioLeft').style.width = `${pRatio}%`;
+      document.getElementById('labelPlaintiff').textContent = currentLang === 'zh' ? `原告责任: ${pRatio}%` : `Plaintiff: ${pRatio}%`;
+      document.getElementById('labelDefendant').textContent = currentLang === 'zh' ? `被告责任: ${dRatio}%` : `Defendant: ${dRatio}%`;
+    });
+  </script>
 </body>
 </html>
-

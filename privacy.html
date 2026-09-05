@@ -1,391 +1,151 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="WhoWins (包大人) Privacy Policy - How we collect, use, and protect your information">
-    <title>Privacy Policy - WhoWins (包大人)</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - WhoWins (包大人)</title>
+  <meta name="description" content="Privacy Policy for WhoWins (包大人) iOS application. Local storage architecture, photo handling, and AdMob ATT compliance.">
+  <link rel="icon" type="image/png" href="assets/app_icon.png">
+  <link rel="stylesheet" href="index.css">
+  <style>
+    .legal-page { padding: 60px 0 100px; }
+    .legal-card {
+      background: #fff;
+      border: var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 5vw, 48px);
+      box-shadow: var(--shadow-tactile);
+    }
+    .legal-card h1 { font-size: 2.4rem; margin-bottom: 8px; }
+    .legal-date {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--c-red);
+      margin-bottom: 36px;
+      display: block;
+      font-weight: 600;
+    }
+    .legal-section { margin-bottom: 36px; }
+    .legal-section h2 {
+      font-size: 1.4rem;
+      margin-bottom: 14px;
+      border-bottom: var(--border-strong);
+      padding-bottom: 8px;
+    }
+    .legal-section h3 {
+      font-size: 1.1rem;
+      color: var(--c-red);
+      margin: 18px 0 8px;
+    }
+    .legal-section p, .legal-section ul {
+      color: #333;
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+    .legal-section ul { margin-left: 24px; }
+    .legal-section li { margin-bottom: 8px; }
+    .highlight-box {
+      background: var(--c-paper);
+      border: var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin: 20px 0;
+      box-shadow: 2px 2px 0 var(--c-ink);
+    }
+  </style>
 </head>
 <body>
-    <!-- Navigation Bar -->
-    <nav class="navbar">
-        <div class="container">
-            <div class="nav-brand">
-                <a href="index.html">
-                    <h1>WhoWins</h1>
-                    <span class="subtitle">包大人</span>
-                </a>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="index.html#features">Features</a></li>
-                <li><a href="index.html#faq">FAQ</a></li>
-                <li><a href="index.html#contact">Contact</a></li>
-                <li><a href="privacy.html" class="active">Privacy Policy</a></li>
-            </ul>
+  <header>
+    <div class="container nav-container">
+      <div class="brand-badge">
+        <a href="index.html" style="display: flex; align-items: center; gap: 12px;">
+          <img src="assets/app_icon.png" alt="WhoWins App Icon">
+          <span class="brand-name">WhoWins (包大人)</span>
+        </a>
+      </div>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="privacy.html" style="color: var(--c-red);">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+        </ul>
+        <a href="index.html#courtroom-demo" class="cta-nav">Courtroom</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="legal-page">
+    <div class="container">
+      <div class="legal-card">
+        <h1>Privacy Policy</h1>
+        <span class="legal-date">Last Updated: January 5, 2026</span>
+
+        <div class="highlight-box">
+          <strong>Entertainment & Mediation Notice:</strong>
+          WhoWins (包大人) is an entertainment utility and interpersonal communication facilitator. It does not provide binding legal arbitration or professional legal counsel.
         </div>
-    </nav>
 
-    <!-- Privacy Policy Content -->
-    <main class="privacy-main">
-        <div class="container">
-            <div class="privacy-header">
-                <h1>Privacy Policy</h1>
-                <p class="last-updated">Last Updated: 2024</p>
-                <p class="effective-date">Effective Date: 2024</p>
-            </div>
+        <section class="legal-section">
+          <h2>1. Introduction</h2>
+          <p>
+            Welcome to WhoWins (包大人) ("the App"). We are committed to safeguarding personal privacy through minimal data collection and on-device sandbox storage.
+          </p>
+        </section>
 
-            <section class="privacy-section">
-                <h2>1. Introduction</h2>
-                <p>Welcome to <strong>WhoWins (包大人)</strong> (referred to as "this app" or "we"). We take your privacy protection very seriously. This Privacy Policy explains how we collect, use, store, and protect your personal information.</p>
-                <p><strong>Important Notice:</strong> This app is for entertainment purposes only and does not provide formal legal advice. By using this app, you agree to the terms of this Privacy Policy.</p>
-            </section>
+        <section class="legal-section">
+          <h2>2. Data Collection & Processing</h2>
+          <h3>2.1 Case Text Inputs</h3>
+          <ul>
+            <li><strong>Data Handled:</strong> Dispute statements, character tags (e.g. Plaintiff, Defendant), and arguments you enter.</li>
+            <li><strong>Processing:</strong> Transmitted via secure TLS API to Google Gemini solely to generate the humor-infused verdict and responsibility calculation.</li>
+            <li><strong>Storage:</strong> Case archives and win rates are saved <strong>only locally on your device</strong>. We do not maintain any centralized user database.</li>
+          </ul>
 
-            <section class="privacy-section">
-                <h2>2. Information Collection</h2>
-                
-                <h3>2.1 Types of Information We Collect</h3>
-                
-                <h4>2.1.1 User Input Content</h4>
-                <ul>
-                    <li><strong>Content Collected:</strong> Text content you enter in the app (including participant identities, case descriptions, etc.)</li>
-                    <li><strong>Collection Purpose:</strong> For AI analysis and generating judgment results</li>
-                    <li><strong>Storage Method:</strong> <strong>Stored only locally on your device</strong>, not uploaded to our servers</li>
-                    <li><strong>Retention Period:</strong> Until you delete the app or manually delete data</li>
-                </ul>
+          <h3>2.2 Photographic Evidence</h3>
+          <ul>
+            <li><strong>Photos Uploaded:</strong> Up to 3 photos per case (e.g., messy kitchen, unmade bed).</li>
+            <li><strong>Ephemeral Usage:</strong> Photos are analyzed ephemerally for environmental micro-details and are never stored on our external servers.</li>
+          </ul>
+        </section>
 
-                <h4>2.1.2 Photo Information</h4>
-                <ul>
-                    <li><strong>Content Collected:</strong> Photos you take or upload through the app (up to 3 photos)</li>
-                    <li><strong>Collection Purpose:</strong> For AI multimodal analysis as part of "evidence"</li>
-                    <li><strong>Processing Method:</strong>
-                        <ul>
-                            <li>Photos are compressed on your device</li>
-                            <li>Compressed photos are sent through encrypted connections to AI services for analysis</li>
-                            <li><strong>Neither original nor compressed photos are stored on our servers</strong></li>
-                        </ul>
-                    </li>
-                    <li><strong>Retention Period:</strong> Temporarily used only during analysis, not retained after analysis completion</li>
-                </ul>
+        <section class="legal-section">
+          <h2>3. Advertising & ATT Compliance</h2>
+          <p>
+            The App integrates <strong>Google AdMob</strong> to display advertising.
+          </p>
+          <ul>
+            <li>AdMob complies with Apple's App Tracking Transparency (ATT) framework. You may opt out of personalized tracking via iOS prompt or system settings.</li>
+            <li>We publish digital seller transparency records at <a href="app-ads.txt" style="color: var(--c-red); font-weight: 700;">app-ads.txt</a>.</li>
+          </ul>
+        </section>
 
-                <h4>2.1.3 Advertising Identifiers</h4>
-                <ul>
-                    <li><strong>Content Collected:</strong> iOS Advertising Identifier (IDFA) or Identifier for Vendor (IDFV)</li>
-                    <li><strong>Collection Purpose:</strong> For displaying personalized ads (through Google AdMob)</li>
-                    <li><strong>Usage Method:</strong> Used only when you consent to tracking</li>
-                    <li><strong>Third-party Service:</strong> Google AdMob (see Section 5)</li>
-                </ul>
+        <section class="legal-section">
+          <h2>4. User Rights & Data Deletion</h2>
+          <p>
+            You may clear individual cases or wipe the entire dispute archive at any time from the app's Archive tab. Deleting the application removes all local data permanently.
+          </p>
+        </section>
 
-                <h4>2.1.4 Device Information</h4>
-                <ul>
-                    <li><strong>Content Collected:</strong> Device model, operating system version, app version</li>
-                    <li><strong>Collection Purpose:</strong> For normal app functionality and issue diagnosis</li>
-                    <li><strong>Storage Method:</strong> Local storage, not sent to servers</li>
-                </ul>
+        <section class="legal-section">
+          <h2>5. Contact Us</h2>
+          <p>
+            For inquiries or suggestions regarding this policy:
+          </p>
+          <p>
+            <strong>Support Email:</strong> <a href="mailto:fangdev1063@gmail.com" style="color: var(--c-red); font-weight: 700;">fangdev1063@gmail.com</a>
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
 
-                <h3>2.2 Information We Do NOT Collect</h3>
-                <ul>
-                    <li>❌ <strong>Personally Identifiable Information:</strong> Name, email, phone number, address, etc.</li>
-                    <li>❌ <strong>Conversation Content:</strong> We <strong>do NOT collect</strong> your complete conversation content</li>
-                    <li>❌ <strong>Location Information:</strong> GPS location, precise location, etc.</li>
-                    <li>❌ <strong>Contact Information:</strong> Contacts, contact lists, etc.</li>
-                    <li>❌ <strong>Other App Data:</strong> Usage of other apps, browsing history, etc.</li>
-                </ul>
-            </section>
-
-            <section class="privacy-section">
-                <h2>3. Information Use</h2>
-                
-                <h3>3.1 Purpose of Use</h3>
-                <p>Information we collect is used only for the following purposes:</p>
-                <ol>
-                    <li><strong>Providing Core Features</strong>
-                        <ul>
-                            <li>Process your input and photos to generate AI judgment results</li>
-                            <li>Save case records to local archive</li>
-                        </ul>
-                    </li>
-                    <li><strong>Improving User Experience</strong>
-                        <ul>
-                            <li>Optimize AI analysis algorithms</li>
-                            <li>Fix app errors and issues</li>
-                        </ul>
-                    </li>
-                    <li><strong>Displaying Ads</strong>
-                        <ul>
-                            <li>Display rewarded video ads through Google AdMob</li>
-                            <li>Use advertising identifiers only when you consent to tracking</li>
-                        </ul>
-                    </li>
-                </ol>
-
-                <h3>3.2 Data Storage Location</h3>
-                <ul>
-                    <li><strong>Local Storage:</strong> All case records and photos are stored on your iOS device</li>
-                    <li><strong>Temporary Transmission:</strong> Photos are temporarily transmitted only during AI analysis and not retained after analysis completion</li>
-                    <li><strong>No Server Storage:</strong> We <strong>do not maintain backend servers</strong> and do not store any of your data</li>
-                </ul>
-            </section>
-
-            <section class="privacy-section">
-                <h2>4. Data Security</h2>
-                
-                <h3>4.1 Security Measures</h3>
-                <p>We take the following measures to protect your data security:</p>
-                <ul>
-                    <li><strong>Local Encryption:</strong> Use iOS system-provided encryption mechanisms to protect local data</li>
-                    <li><strong>Transmission Encryption:</strong> All network transmissions use HTTPS encrypted connections</li>
-                    <li><strong>Gateway Authentication:</strong> Access AI services through private AI Gateway with custom authentication mechanisms</li>
-                    <li><strong>Content Moderation:</strong> Gateway-level content filtering to prevent inappropriate content output</li>
-                </ul>
-
-                <h3>4.2 Content Security</h3>
-                <ul>
-                    <li><strong>Content Filtering:</strong> Gateway-enforced security injection settings filter violent, abusive, or unhealthy content</li>
-                    <li><strong>Conflict Warning:</strong> When extreme emotions are detected, AI will force stop judgment and provide cooling suggestions</li>
-                    <li><strong>Violation Handling:</strong> Violating content will be rejected and will not deduct your usage quota</li>
-                </ul>
-            </section>
-
-            <section class="privacy-section">
-                <h2>5. Third-Party Services</h2>
-                
-                <h3>5.1 Google AdMob</h3>
-                <ul>
-                    <li><strong>Service Provider:</strong> Google LLC</li>
-                    <li><strong>Information Collected:</strong>
-                        <ul>
-                            <li>Advertising Identifier (IDFA/IDFV)</li>
-                            <li>Device information (for ad delivery)</li>
-                            <li>Ad interaction data</li>
-                        </ul>
-                    </li>
-                    <li><strong>Purpose of Use:</strong> Display rewarded video ads</li>
-                    <li><strong>Privacy Policy:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a></li>
-                    <li><strong>Your Rights:</strong>
-                        <ul>
-                            <li>You can turn off ad tracking in iOS Settings</li>
-                            <li>After turning off tracking, you can still use the app, but ads may be less personalized</li>
-                        </ul>
-                    </li>
-                </ul>
-
-                <h3>5.2 Google Gemini API (via Private Gateway)</h3>
-                <ul>
-                    <li><strong>Service Provider:</strong> Google LLC (accessed through our private gateway)</li>
-                    <li><strong>Information Collected:</strong>
-                        <ul>
-                            <li>Text content you input (only for AI analysis)</li>
-                            <li>Photos you upload (compressed, only for AI analysis)</li>
-                        </ul>
-                    </li>
-                    <li><strong>Purpose of Use:</strong> Provide AI analysis and judgment features</li>
-                    <li><strong>Data Processing:</strong>
-                        <ul>
-                            <li>Data is sent to our private gateway through encrypted connections</li>
-                            <li>Gateway forwards to Google Gemini API for analysis</li>
-                            <li><strong>We do NOT store</strong> content sent to AI</li>
-                            <li><strong>Google's Privacy Policy:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a></li>
-                        </ul>
-                    </li>
-                    <li><strong>Important Note:</strong> We access Google Gemini API through a private gateway and do not directly connect to Google services. The gateway performs content filtering and security checks.</li>
-                </ul>
-            </section>
-
-            <section class="privacy-section">
-                <h2>6. Your Rights</h2>
-                
-                <h3>6.1 Data Access Rights</h3>
-                <p>You can view all saved case records in the app at any time.</p>
-
-                <h3>6.2 Data Deletion Rights</h3>
-                <p>You can delete data through the following methods:</p>
-                <ol>
-                    <li><strong>Delete Individual Cases:</strong> Delete specific case records in the app's "Archive" page</li>
-                    <li><strong>Delete All Data:</strong> Uninstalling the app will delete all local data</li>
-                    <li><strong>Request Data Deletion:</strong> Send email to fangdev1063@gmail.com to request assistance with deletion</li>
-                </ol>
-
-                <h3>6.3 Ad Tracking Control</h3>
-                <ul>
-                    <li><strong>iOS Settings:</strong> Settings > Privacy & Security > Tracking</li>
-                    <li>After turning off "Allow Apps to Request to Track", the app will not request tracking permission</li>
-                    <li>Even with tracking off, you can still use all features of the app</li>
-                </ul>
-
-                <h3>6.4 Withdraw Consent</h3>
-                <p>You can withdraw consent for data processing at any time:</p>
-                <ul>
-                    <li>Delete app data</li>
-                    <li>Uninstall the app</li>
-                    <li>Contact us for assistance</li>
-                </ul>
-            </section>
-
-            <section class="privacy-section">
-                <h2>7. Children's Privacy</h2>
-                <p>This app is <strong>not intended for children under 13</strong>. We do not knowingly collect personal information from children under 13. If you are a parent or guardian and discover that your child has provided us with personal information, please contact us and we will delete such information as soon as possible.</p>
-            </section>
-
-            <section class="privacy-section">
-                <h2>8. Data Retention</h2>
-                
-                <h3>8.1 Retention Period</h3>
-                <ul>
-                    <li><strong>Local Data:</strong> Stored on your device until you delete or uninstall the app</li>
-                    <li><strong>Temporary Transmission Data:</strong> Photos and text are temporarily used only during AI analysis and not retained after analysis completion</li>
-                    <li><strong>Advertising Data:</strong> Managed by Google AdMob, following Google's Privacy Policy</li>
-                </ul>
-
-                <h3>8.2 Data Deletion</h3>
-                <ul>
-                    <li><strong>Automatic Deletion:</strong> All local data is automatically deleted when you uninstall the app</li>
-                    <li><strong>Manual Deletion:</strong> You can manually delete case records in the app</li>
-                    <li><strong>Server Data:</strong> We do not store any server data, so no deletion is needed</li>
-                </ul>
-            </section>
-
-            <section class="privacy-section">
-                <h2>9. International Data Transfers</h2>
-                
-                <h3>9.1 Data Transfers</h3>
-                <ul>
-                    <li><strong>AI Services:</strong> Your input and photos may be transmitted through our private gateway to Google Gemini API (which may be located in the United States or other countries)</li>
-                    <li><strong>Advertising Services:</strong> Advertising data may be processed by Google AdMob (which may be located in the United States or other countries)</li>
-                </ul>
-
-                <h3>9.2 Data Protection</h3>
-                <ul>
-                    <li>All data transfers use encrypted connections (HTTPS)</li>
-                    <li>We perform additional security checks and content filtering through our private gateway</li>
-                </ul>
-            </section>
-
-            <section class="privacy-section">
-                <h2>10. Privacy Policy Updates</h2>
-                
-                <h3>10.1 Update Notifications</h3>
-                <p>We may update this Privacy Policy from time to time. For significant changes, we will notify you in the app.</p>
-
-                <h3>10.2 View Latest Version</h3>
-                <ul>
-                    <li>The latest version of this Privacy Policy can be viewed on our developer website</li>
-                    <li>The app will also provide a Privacy Policy link</li>
-                </ul>
-
-                <h3>10.3 Continued Use</h3>
-                <p>Continued use of this app indicates your acceptance of the updated Privacy Policy.</p>
-            </section>
-
-            <section class="privacy-section">
-                <h2>11. Contact Us</h2>
-                
-                <h3>11.1 Privacy-Related Questions</h3>
-                <p>If you have any questions, comments, or complaints about this Privacy Policy, please contact us:</p>
-                <ul>
-                    <li><strong>Email:</strong> fangdev1063@gmail.com</li>
-                    <li><strong>Subject:</strong> Please indicate "Privacy Policy Inquiry"</li>
-                </ul>
-
-                <h3>11.2 Data Deletion Requests</h3>
-                <p>To request data deletion, please send an email to:</p>
-                <ul>
-                    <li><strong>Email:</strong> fangdev1063@gmail.com</li>
-                    <li><strong>Subject:</strong> Please indicate "Data Deletion Request"</li>
-                    <li><strong>Content:</strong> Please provide your device information (device model, iOS version) so we can assist</li>
-                </ul>
-
-                <h3>11.3 Response Time</h3>
-                <p>We will respond within <strong>30 days</strong> of receiving your request.</p>
-            </section>
-
-            <section class="privacy-section">
-                <h2>12. Applicable Law</h2>
-                <p>This Privacy Policy is governed by the following laws:</p>
-                <ul>
-                    <li><strong>Primary Applicable Law:</strong> Relevant laws and regulations of the People's Republic of China</li>
-                    <li><strong>Supplementary Application:</strong> Relevant laws and regulations of the iOS App Store region</li>
-                    <li><strong>International Users:</strong> If you are located in other jurisdictions, local laws may apply</li>
-                </ul>
-            </section>
-
-            <section class="privacy-section">
-                <h2>13. Important Notices</h2>
-                
-                <h3>13.1 Entertainment Nature</h3>
-                <p>This app is <strong>for entertainment purposes only</strong> and does not provide formal legal advice. AI-generated judgment results are for entertainment purposes only and should not be used as the basis for any legal or formal decisions.</p>
-
-                <h3>13.2 Data Security Responsibility</h3>
-                <ul>
-                    <li>We take reasonable security measures to protect your data</li>
-                    <li>However, please note that no method of data transmission or storage is 100% secure</li>
-                    <li>By using this app, you understand and accept the associated risks</li>
-                </ul>
-
-                <h3>13.3 Third-Party Services</h3>
-                <p>This app uses third-party services (Google AdMob, Google Gemini API). These services have their own privacy policies, and we are not responsible for the data processing practices of third-party services.</p>
-            </section>
-
-            <section class="privacy-section">
-                <h2>14. Consent Statement</h2>
-                <p><strong>By using this app, you:</strong></p>
-                <ol>
-                    <li>✅ Have read and understood this Privacy Policy</li>
-                    <li>✅ Agree to our collection and use of your information according to this policy</li>
-                    <li>✅ Understand how data is stored and processed</li>
-                    <li>✅ Know your rights and how to exercise them</li>
-                </ol>
-                <p><strong>If you do not agree to any terms of this Privacy Policy, please stop using this app.</strong></p>
-            </section>
-
-            <section class="privacy-section">
-                <h2>Appendix: Glossary</h2>
-                <ul>
-                    <li><strong>IDFA:</strong> Identifier for Advertisers, iOS advertising identifier</li>
-                    <li><strong>IDFV:</strong> Identifier for Vendor, identifier for vendor</li>
-                    <li><strong>HTTPS:</strong> HyperText Transfer Protocol Secure, secure hypertext transfer protocol</li>
-                    <li><strong>AI Gateway:</strong> AI gateway, an intermediate layer for secure access to AI services</li>
-                    <li><strong>SwiftData:</strong> Data persistence framework provided by Apple</li>
-                    <li><strong>Local Storage:</strong> Data stored on your device, not sent to servers</li>
-                </ul>
-            </section>
-
-            <div class="privacy-footer">
-                <p><strong>Privacy Policy Version:</strong> 1.0</p>
-                <p><strong>Last Updated:</strong> 2024</p>
-                <p><strong>Effective Date:</strong> 2024</p>
-            </div>
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>WhoWins</h3>
-                    <p>Resolve Family Disputes with Laughter</p>
-                </div>
-                <div class="footer-section">
-                    <h4>Legal</h4>
-                    <ul>
-                        <li><a href="privacy.html">Privacy Policy</a></li>
-                        <li><a href="index.html#disclaimer">Disclaimer</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Disclaimer</h4>
-                    <p>This app is for entertainment purposes only and does not provide formal legal advice.</p>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 WhoWins. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        &copy; 2026 WhoWins (包大人) · <a href="index.html">Home</a> · <a href="terms.html">Terms of Use</a> · <a href="app-ads.txt">app-ads.txt</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
-
